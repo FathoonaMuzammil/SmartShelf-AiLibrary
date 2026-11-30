@@ -224,7 +224,7 @@ const login = async (req, res, next) => {
 
 
 // ==========================================
-// CREATE STAFF ACCOUNT (ADMIN ONLY)
+// CREATE STAFF ACCOUNT (ADMIN AND LIBRARIAN)
 // ==========================================
 
 const createStaffAccount = async (req, res, next) => {
@@ -250,13 +250,15 @@ const createStaffAccount = async (req, res, next) => {
             });
         }
 
-        // Only these roles can be created through this function
-        const allowedRoles = ['lecturer', 'librarian', 'admin'];
+        // Define which account roles each user can create
+        const allowedRoles = req.user.role === 'admin'
+            ? ['lecturer', 'librarian', 'admin']
+            : ['lecturer'];
 
         if (typeof role !== 'string' || !allowedRoles.includes(role)) {
-            return res.status(400).json({
+            return res.status(403).json({
                 success: false,
-                message: 'Invalid account role.'
+                message: 'You do not have permission to create this account type.'
             });
         }
 
@@ -329,7 +331,7 @@ const createStaffAccount = async (req, res, next) => {
 
 
 // ==========================================
-// GET ALL USERS (ADMIN ONLY)
+// GET ALL USERS (ADMIN AND LIBRARIAN)
 // ==========================================
 
 const getAllUsers = async (req, res, next) => {
@@ -360,7 +362,7 @@ const getAllUsers = async (req, res, next) => {
 
 
 // ==========================================
-// ACTIVATE OR DEACTIVATE USER (ADMIN ONLY)
+// ACTIVATE OR DEACTIVATE USER
 // ==========================================
 
 const updateUserStatus = async (req, res, next) => {
@@ -392,7 +394,7 @@ const updateUserStatus = async (req, res, next) => {
             });
         }
 
-        // Prevent an administrator from deactivating their own account
+        // Prevent users from deactivating their own accounts
         if (targetUserId === req.user.userId && !is_active) {
             return res.status(400).json({
                 success: false,
@@ -433,6 +435,19 @@ const updateUserStatus = async (req, res, next) => {
         }
 
         const targetUser = users[0];
+
+        // Librarians can only manage student and lecturer accounts
+        if (
+            req.user.role === 'librarian' &&
+            !['student', 'lecturer'].includes(targetUser.role)
+        ) {
+            await connection.rollback();
+
+            return res.status(403).json({
+                success: false,
+                message: 'Librarians can only manage student and lecturer accounts.'
+            });
+        }
 
         // Prevent deactivating the last active administrator
         if (

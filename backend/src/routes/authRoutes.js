@@ -11,27 +11,27 @@ router.post('/register', authController.register);
 // User login
 router.post('/login', authController.login);
 
-// Admin-only staff account creation
+// Create staff accounts (Librarian and Admin)
 router.post(
     '/staff',
     authenticateToken,
-    authorizeRoles('admin'),
+    authorizeRoles('librarian', 'admin'),
     authController.createStaffAccount
 );
 
-// View all registered accounts (Admin only)
+// View all registered users (Librarian and Admin)
 router.get(
     '/users',
     authenticateToken,
-    authorizeRoles('admin'),
+    authorizeRoles('librarian', 'admin'),
     authController.getAllUsers
 );
 
-// Activate or deactivate a user account (Admin only)
+// Activate or deactivate user accounts (Librarian and Admin)
 router.patch(
     '/users/:userId/status',
     authenticateToken,
-    authorizeRoles('admin'),
+    authorizeRoles('librarian', 'admin'),
     authController.updateUserStatus
 );
 
