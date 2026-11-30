@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+﻿import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 // Public Pages
 import HomePage from "./pages/HomePage.jsx";
@@ -25,6 +25,7 @@ import LecturerStudentFeedbackPage from "./pages/lecturer/LecturerStudentFeedbac
 import LecturerNotificationsPage from "./pages/lecturer/LecturerNotificationsPage.jsx";
 import LecturerProfilePage from "./pages/lecturer/LecturerProfilePage.jsx";
 import LecturerSettingsPage from "./pages/lecturer/LecturerSettingsPage.jsx";
+import HelpSupportPage from "./pages/HelpSupportPage.jsx";
 
 // Component Preview
 import ComponentPreviewPage from "./pages/ComponentPreviewPage.jsx";
@@ -47,6 +48,11 @@ function App() {
         <Route element={<GuestRoute />}>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
+        </Route>
+
+        {/* Shared Help & Support Route */}
+        <Route element={<ProtectedRoute allowedRoles={["student", "lecturer", "librarian", "admin"]} />}>
+          <Route path="/help" element={<HelpSupportPage />} />
         </Route>
 
         {/* Protected Student Routes */}
@@ -82,3 +88,4 @@ function App() {
 }
 
 export default App;
+
