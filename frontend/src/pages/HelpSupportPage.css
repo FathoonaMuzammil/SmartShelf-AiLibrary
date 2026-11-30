@@ -1,4 +1,4 @@
-﻿.help-page {
+.help-page {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
@@ -219,7 +219,7 @@
   font-weight: 600;
 }
 
-.help-quick-text span {
+.help-quick-text small {
   color: #788278;
   font-size: 12px;
   line-height: 1.5;
@@ -300,7 +300,7 @@
 }
 
 .help-faq-item[open] summary::after {
-  content: "−";
+  content: "-";
 }
 
 .help-faq-item summary:hover {
@@ -455,3 +455,4 @@
     font-size: 17px;
   }
 }
+

@@ -1,11 +1,10 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   HelpCircle,
   Search,
   GraduationCap,
   MessageCircle,
-  ChevronDown,
   BookOpen,
   Headphones,
   User,
@@ -105,9 +104,9 @@ const faqData = [
           "Open Manage Books from the Librarian Dashboard to access the available book management features.",
       },
       {
-        question: "Where can I manage users?",
+        question: "Where can I manage borrowing records?",
         answer:
-          "Open Manage Users from the Librarian Dashboard to access the available user management features.",
+          "Open Borrowings from the Librarian Dashboard to view and manage borrowing records.",
       },
       {
         question: "Where can I view library reports?",
@@ -288,7 +287,6 @@ function HelpSupportPage() {
                     <details className="help-faq-item" key={item.question}>
                       <summary>
                         <span>{item.question}</span>
-                        <ChevronDown size={19} />
                       </summary>
 
                       <p>{item.answer}</p>
@@ -310,15 +308,22 @@ function HelpSupportPage() {
             <h2>We're here to help!</h2>
 
             <p>
-              If you cannot find the answer you need, please contact the
-              university library support desk through its official support
-              channels.
+              For assistance with SmartShelf and library services, contact the
+              Faculty of Technology Library at{" "}
+              <a href="mailto:library.fot@sjp.ac.lk">library.fot@sjp.ac.lk</a>.
             </p>
 
             <p className="help-contact-note">
-              For assistance with your account, book availability, borrowing
-              services or other SmartShelf features, consult the library's
-              official contact information or visit the library support desk.
+              Faculty of Technology Library, Dampe�Pitipana Road, Homagama.
+              Visit the{" "}
+              <a
+                href="https://tech.sjp.ac.lk/technology-library/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                official Technology Faculty Library website
+              </a>{" "}
+              for more information.
             </p>
           </div>
 
@@ -343,3 +348,6 @@ function HelpSupportPage() {
 }
 
 export default HelpSupportPage;
+
+
+
