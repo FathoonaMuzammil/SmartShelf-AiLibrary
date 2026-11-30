@@ -8,6 +8,7 @@ import {
   BookOpen,
   Headphones,
   User,
+  ChevronDown,
 } from "lucide-react";
 
 import DashboardLayout from "../components/dashboard/DashboardLayout";
