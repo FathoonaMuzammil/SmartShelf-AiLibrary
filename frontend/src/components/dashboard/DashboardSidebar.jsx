@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import {
   LayoutDashboard,
   BookOpen,
+  Users,
   Search,
   Bookmark,
   Clock,
@@ -59,6 +60,7 @@ const navigation = {
 
   librarian: [
     { label: "Dashboard", icon: LayoutDashboard, path: "/librarian/dashboard" },
+    { label: "User Management",icon: Users,path: "/librarian/users" },
     { label: "Manage Books", icon: BookOpen, path: "/librarian/books" },
     { label: "Manage Copies", icon: BookOpen, path: "/librarian/copies" },
     { label: "Borrowings", icon: Library, path: "/librarian/borrowings" },

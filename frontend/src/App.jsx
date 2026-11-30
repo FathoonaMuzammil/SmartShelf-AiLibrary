@@ -39,6 +39,7 @@ import LibrarianReservationsPage from "./pages/librarian/LibrarianReservationsPa
 import LibrarianBorrowingsPage from "./pages/librarian/LibrarianBorrowingsPage.jsx";
 import LibrarianOverduePage from "./pages/librarian/LibrarianOverduePage.jsx";
 import LibrarianReportsPage from "./pages/librarian/LibrarianReportsPage.jsx";
+import LibrarianUsersPage from "./pages/librarian/LibrarianUsersPage.jsx";
 
 // Component Preview
 import ComponentPreviewPage from "./pages/ComponentPreviewPage.jsx";
@@ -114,6 +115,11 @@ function App() {
           <Route
             path="/librarian/dashboard"
             element={<LibrarianDashboardPage />}
+          />
+
+          <Route
+            path="/librarian/users"
+            element={<LibrarianUsersPage />}
           />
 
           <Route
