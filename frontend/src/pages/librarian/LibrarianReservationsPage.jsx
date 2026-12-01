@@ -5,6 +5,8 @@ import {
   getReservations,
   allocateReservation,
   cancelReservation,
+  issueBorrowing,
+  getBorrowings,
 } from "../../services/librarianService";
 
 import {
@@ -183,45 +185,64 @@ const LibrarianReservationsPage = () => {
   // =====================================
 
   const handleAction = async () => {
-    if (!confirmation) return;
+  if (!confirmation) return;
 
-    const { type, reservation } = confirmation;
+  const { type, reservation } = confirmation;
 
-    try {
-      setActionLoading(reservation.reservation_id);
-      setError("");
-      setNotice("");
+  try {
+    setActionLoading(reservation.reservation_id);
+    setError("");
+    setNotice("");
 
-      let response;
+    let response;
 
-      if (type === "allocate") {
-        response = await allocateReservation(
-          reservation.reservation_id
-        );
-      } else {
-        response = await cancelReservation(
-          reservation.reservation_id
+    if (type === "allocate") {
+      response = await allocateReservation(
+        reservation.reservation_id
+      );
+    } else if (type === "issue") {
+      response = await issueBorrowing({
+        studentId: reservation.student_id,
+        reservationId: reservation.reservation_id,
+      });
+    } else {
+      response = await cancelReservation(
+        reservation.reservation_id
+      );
+    }
+
+    const successMessage = {
+      allocate: "Reservation allocated successfully.",
+      issue: "Book issued successfully. Borrowing transaction created.",
+      cancel: "Reservation cancelled successfully.",
+    };
+
+    setNotice(response.message || successMessage[type]);
+
+    setConfirmation(null);
+
+    // Refresh reservation information
+    await fetchReservations();
+
+    // Refresh borrowing information after issuing a book
+    if (type === "issue") {
+      try {
+        await getBorrowings();
+      } catch (refreshError) {
+        setError(
+          "Book issued successfully, but borrowing information could not be refreshed. Please reload the Borrowings page."
         );
       }
-
-      setNotice(
-        response.message ||
-          (type === "allocate"
-            ? "Reservation allocated successfully."
-            : "Reservation cancelled successfully.")
-      );
-
-      setConfirmation(null);
-
-      await fetchReservations();
-    } catch (err) {
-      setError(
-        err.message || "Unable to process reservation."
-      );
-    } finally {
-      setActionLoading(null);
     }
-  };
+
+  } catch (err) {
+    setError(
+      err.message || "Unable to process reservation."
+    );
+  } finally {
+    setActionLoading(null);
+  }
+};
 
   // =====================================
   // STATUS BADGE
@@ -496,6 +517,7 @@ const LibrarianReservationsPage = () => {
                       "ready_for_pickup",
                     ].includes(reservation.status);
 
+                    const canIssue = reservation.status === "ready_for_pickup"
                     const isBusy =
                       actionLoading === reservation.reservation_id;
 
@@ -633,18 +655,26 @@ const LibrarianReservationsPage = () => {
                               </button>
                             )}
 
-                            {canCancel && (
+                            {canIssue && (
                               <button
                                 type="button"
-                                className="lr-cancel-button"
-                                onClick={() =>
-                                  openConfirmation("cancel", reservation)
-                                }
+                                className="lr-issue-button"
+                                onClick={() => openConfirmation("issue", reservation)}
                                 disabled={isBusy || actionLoading !== null}
                               >
-                                Cancel
+                                Mark as Picked Up
                               </button>
                             )}
+                            {canCancel && (
+  <button
+    type="button"
+    className="lr-cancel-button"
+    onClick={() => openConfirmation("cancel", reservation)}
+    disabled={isBusy || actionLoading !== null}
+  >
+    Cancel
+  </button>
+)}
 
                             {!canAllocate && !canCancel && (
                               <span className="lr-no-action">
@@ -688,11 +718,12 @@ const LibrarianReservationsPage = () => {
               <div className="lr-modal-icon">
                 {confirmation.type === "allocate" ? (
                   <PackageCheck size={27} />
+                ) : confirmation.type === "issue" ? (
+                  <PackageCheck size={27} />
                 ) : (
                   <AlertTriangle size={27} />
                 )}
               </div>
-
               <button
                 type="button"
                 className="lr-modal-close"
@@ -706,6 +737,8 @@ const LibrarianReservationsPage = () => {
               <h2 id="lr-modal-title">
                 {confirmation.type === "allocate"
                   ? "Allocate Book Copy?"
+                  : confirmation.type === "issue"
+                  ? "Confirm Book Pickup?"
                   : "Cancel Reservation?"}
               </h2>
 
@@ -715,6 +748,11 @@ const LibrarianReservationsPage = () => {
                       confirmation.reservation.student_name ||
                       `Student #${confirmation.reservation.student_id}`
                     }?`
+                  : confirmation.type === "issue"
+                  ? `Please confirm that ${
+                      confirmation.reservation.student_name ||
+                      `Student #${confirmation.reservation.student_id}`
+                    } has physically collected this book. This will create a borrowing transaction and record the due date.`
                   : `Are you sure you want to cancel reservation #${confirmation.reservation.reservation_id}?`}
               </p>
 
@@ -744,9 +782,9 @@ const LibrarianReservationsPage = () => {
                 <button
                   type="button"
                   className={
-                    confirmation.type === "allocate"
-                      ? "lr-modal-primary"
-                      : "lr-modal-danger"
+                    confirmation.type === "cancel"
+                      ? "lr-modal-danger"
+                      : "lr-modal-primary"
                   }
                   onClick={handleAction}
                   disabled={actionLoading !== null}
@@ -763,6 +801,8 @@ const LibrarianReservationsPage = () => {
                     <>
                       {confirmation.type === "allocate"
                         ? "Confirm Allocation"
+                        : confirmation.type === "issue"
+                        ? "Confirm Pickup & Issue"
                         : "Confirm Cancellation"}
 
                       <ArrowRight size={16} />

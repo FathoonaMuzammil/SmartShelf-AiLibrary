@@ -612,9 +612,35 @@
 .lr-cancel-button:hover {
   background: #fff3f1;
 }
+/* ISSUE BOOK BUTTON */
+
+.lr-issue-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 10px;
+  color: #ffffff;
+  background: #438477;
+  border: none;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.lr-issue-button:hover {
+  background: #347366;
+}
+
+.lr-issue-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 
 .lr-allocate-button:disabled,
-.lr-cancel-button:disabled {
+.lr-cancel-button:disabled,
+.lr-issue-button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
