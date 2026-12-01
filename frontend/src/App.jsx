@@ -18,6 +18,7 @@ import DiscoverBooksPage from "./pages/student/DiscoverBooksPage.jsx";
 import StudentBookDetailsPage from "./pages/student/StudentBookDetailsPage.jsx";
 import MyReservationsPage from "./pages/student/MyReservationsPage.jsx";
 import MyBorrowingsPage from "./pages/student/MyBorrowingsPage.jsx";
+import ReadingHistoryPage from "./pages/student/ReadingHistoryPage.jsx";
 import AIAssistantPage from "./pages/student/AIAssistantPage.jsx";
 
 // Lecturer Dashboard Pages
@@ -78,6 +79,7 @@ function App() {
           />
           <Route path="/student/reservations" element={<MyReservationsPage />} />
           <Route path="/student/borrowings" element={<MyBorrowingsPage />} />
+          <Route path="/student/history" element={<ReadingHistoryPage />} />
           <Route path="/student/ai-assistant" element={<AIAssistantPage />} />
         </Route>
 
