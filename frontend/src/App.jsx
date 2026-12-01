@@ -16,6 +16,7 @@ import DiscoverBooksPage from "./pages/student/DiscoverBooksPage.jsx";
 import StudentBookDetailsPage from "./pages/student/StudentBookDetailsPage.jsx";
 import MyReservationsPage from "./pages/student/MyReservationsPage.jsx";
 import MyBorrowingsPage from "./pages/student/MyBorrowingsPage.jsx";
+import MyFavouritesPage from "./pages/student/MyFavouritesPage.jsx";
 import AIAssistantPage from "./pages/student/AIAssistantPage.jsx";
 import LecturerDashboardPage from "./pages/lecturer/LecturerDashboardPage.jsx";
 import LecturerBrowseBooksPage from "./pages/lecturer/LecturerBrowseBooksPage.jsx";
@@ -56,6 +57,7 @@ function App() {
           <Route path="/student/books/:bookId" element={<StudentBookDetailsPage />} />
           <Route path="/student/reservations" element={<MyReservationsPage />} />
           <Route path="/student/borrowings" element={<MyBorrowingsPage />} />
+          <Route path="/student/favourites" element={<MyFavouritesPage />} />
           <Route path="/student/ai-assistant" element={<AIAssistantPage />} />
         </Route>
 

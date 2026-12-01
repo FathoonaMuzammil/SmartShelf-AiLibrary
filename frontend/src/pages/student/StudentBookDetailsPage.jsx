@@ -1,13 +1,19 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, BookOpen, MapPin, Star, User } from "lucide-react";
+import { ArrowLeft, BookOpen, Heart, MapPin, Star, User } from "lucide-react";
 
 import DashboardLayout from "../../components/dashboard/DashboardLayout";
 import StatusBadge from "../../components/common/StatusBadge";
 import EmptyState from "../../components/common/EmptyState";
 import LoadingSpinner from "../../components/common/LoadingSpinner";
 
-import { getBookById, reserveBook } from "../../services/studentService";
+import {
+  getBookById,
+  reserveBook,
+  getFavouriteIds,
+  addFavourite,
+  removeFavourite,
+} from "../../services/studentService";
 
 import BookFeedback from "./BookFeedback";
 
@@ -36,6 +42,36 @@ function StudentBookDetailsPage() {
   const [reserving, setReserving] = useState(false);
   const [reserveMessage, setReserveMessage] = useState("");
   const [reserveError, setReserveError] = useState("");
+
+  // Favourite state
+  const [isFavourite, setIsFavourite] = useState(false);
+  const [favBusy, setFavBusy] = useState(false);
+  const [favError, setFavError] = useState("");
+
+  useEffect(() => {
+    getFavouriteIds()
+      .then((data) => setIsFavourite(data.book_ids.includes(Number(bookId))))
+      .catch(() => {});
+  }, [bookId]);
+
+  const handleToggleFavourite = async () => {
+    setFavBusy(true);
+    setFavError("");
+
+    try {
+      if (isFavourite) {
+        await removeFavourite(bookId);
+        setIsFavourite(false);
+      } else {
+        await addFavourite(bookId);
+        setIsFavourite(true);
+      }
+    } catch (err) {
+      setFavError(err.message);
+    } finally {
+      setFavBusy(false);
+    }
+  };
 
   // Reload the book so the average ratings update after saving feedback
   const refreshBook = () => {
@@ -151,6 +187,19 @@ function StudentBookDetailsPage() {
                       : "Join waiting list"}
                 </button>
 
+                <button
+                  type="button"
+                  className={`favourite-button ${isFavourite ? "saved" : ""}`}
+                  onClick={handleToggleFavourite}
+                  disabled={favBusy}
+                  aria-pressed={isFavourite}
+                >
+                  <Heart size={16} fill={isFavourite ? "currentColor" : "none"} />
+                  {isFavourite ? "Saved to favourites" : "Save to favourites"}
+                </button>
+
+                {favError && <p className="reserve-error">{favError}</p>}
+
                 {reserveMessage && (
                   <p className="reserve-success">
                     {reserveMessage}{" "}
@@ -192,7 +241,7 @@ function StudentBookDetailsPage() {
                     <dd>{book.language}</dd>
                   </>
                 )}
-              </dl>
+                              </dl>
 
               {book.description && (
                 <p className="details-description">{book.description}</p>
