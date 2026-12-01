@@ -665,6 +665,16 @@ const LibrarianReservationsPage = () => {
                                 Mark as Picked Up
                               </button>
                             )}
+                            {canCancel && (
+  <button
+    type="button"
+    className="lr-cancel-button"
+    onClick={() => openConfirmation("cancel", reservation)}
+    disabled={isBusy || actionLoading !== null}
+  >
+    Cancel
+  </button>
+)}
 
                             {!canAllocate && !canCancel && (
                               <span className="lr-no-action">

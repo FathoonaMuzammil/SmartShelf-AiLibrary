@@ -639,7 +639,8 @@
 }
 
 .lr-allocate-button:disabled,
-.lr-cancel-button:disabled {
+.lr-cancel-button:disabled,
+.lr-issue-button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
