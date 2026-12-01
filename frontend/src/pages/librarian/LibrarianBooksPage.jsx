@@ -32,6 +32,7 @@ const initialFormData = {
   title: "",
   authors: "",
   publisher: "",
+  category: "",
   publication_year: "",
   edition: "",
   language: "",
@@ -103,6 +104,7 @@ const LibrarianBooksPage = () => {
       title: book.title || "",
       authors: book.authors || "",
       publisher: book.publisher || "",
+      category: book.category || "",
       publication_year: book.publication_year || "",
       edition: book.edition || "",
       language: book.language || "",
@@ -141,6 +143,7 @@ const LibrarianBooksPage = () => {
 
       const bookData = {
         ...formData,
+        category: formData.category.trim() || null,
         publication_year: formData.publication_year
           ? Number(formData.publication_year)
           : null,
@@ -459,6 +462,12 @@ const LibrarianBooksPage = () => {
                             <p>
                               {book.authors || "Unknown author"}
                             </p>
+
+                            {book.category && (
+                              <span className="lb-category-badge">
+                                {book.category}
+                              </span>
+                            )}
                           </div>
 
                         </div>
@@ -694,6 +703,36 @@ const LibrarianBooksPage = () => {
                       onChange={handleChange}
                       placeholder="Enter publisher"
                     />
+                  </div>
+
+                  <div className="lb-form-group">
+                    <label htmlFor="lb-category">Category</label>
+
+                    <input
+                      id="lb-category"
+                      className={inputClass}
+                      type="text"
+                      name="category"
+                      list="book-category-options"
+                      value={formData.category}
+                      onChange={handleChange}
+                      placeholder="Select or enter a category"
+                    />
+
+                    <datalist id="book-category-options">
+                      <option value="Programming" />
+                      <option value="Computer Networks" />
+                      <option value="Cybersecurity" />
+                      <option value="Database Systems" />
+                      <option value="Software Engineering" />
+                      <option value="Web Development" />
+                      <option value="Artificial Intelligence" />
+                      <option value="Multimedia" />
+                      <option value="Mathematics" />
+                      <option value="General" />
+                    </datalist>
+
+                    <small>Select an existing category or enter a new one.</small>
                   </div>
 
                   <div className="lb-form-group">
