@@ -358,6 +358,17 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.lb-category-badge {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 4px 9px;
+  color: #526b55;
+  background: #e8eee5;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
 
 .lb-muted-cell {
   color: #788278;

@@ -162,6 +162,12 @@ function StudentBookDetailsPage() {
               </div>
 
               <dl className="details-meta">
+                {book.category && (
+                  <>
+                    <dt>Category</dt>
+                    <dd>{book.category}</dd>
+                  </>
+                )}
                 {book.isbn && (
                   <>
                     <dt>ISBN</dt>
