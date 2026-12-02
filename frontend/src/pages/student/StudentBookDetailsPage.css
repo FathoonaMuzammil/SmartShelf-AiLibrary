@@ -190,3 +190,25 @@
 .discover-view-link:hover {
   text-decoration: underline;
 }
+.favourite-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  background: #ffffff;
+  border: 1px solid #829b83;
+  color: #526b55;
+  border-radius: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.favourite-button.saved {
+  background: #e8eee5;
+}
+
+.favourite-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

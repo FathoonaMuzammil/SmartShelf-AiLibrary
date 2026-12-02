@@ -6,6 +6,7 @@ const reservationController = require('../controllers/studentReservationControll
 const borrowingController = require('../controllers/studentBorrowingController');
 const feedbackController = require('../controllers/feedbackController');
 const dashboardController = require('../controllers/dashboardController');
+const favouriteController = require('../controllers/studentFavouriteController');
 const authenticateToken = require('../middleware/authMiddleware');
 const authorizeRoles = require('../middleware/roleMiddleware');
 
@@ -42,6 +43,12 @@ router.put(
     '/books/:bookId/topics/:topicId/feedback',
     feedbackController.saveFeedback
 );
+
+// Favourites
+router.get('/favourites', favouriteController.getMyFavourites);
+router.get('/favourites/ids', favouriteController.getMyFavouriteIds);
+router.post('/favourites/:bookId', favouriteController.addFavourite);
+router.delete('/favourites/:bookId', favouriteController.removeFavourite);
 
 // Dashboard and notifications
 router.get('/dashboard', dashboardController.getDashboard);

@@ -1,3 +1,4 @@
+
 const db = require('../config/db');
 
 // ==========================================
@@ -37,6 +38,7 @@ const getFilters = async (req, res, next) => {
         next(error);
     }
 };
+
 
 // ==========================================
 // SEARCH AND LIST BOOKS
@@ -177,15 +179,15 @@ const getBookById = async (req, res, next) => {
         }
 
         const [books] = await db.execute(
-    `SELECT
-        b.book_id, b.isbn, b.title, b.authors, b.publisher,
-        b.publication_year, b.edition, b.language,
-        b.description, b.cover_image_url
-     FROM Books b
-     WHERE b.book_id = ?
-       AND b.is_archived = FALSE`,
-    [bookId]
-);
+            `SELECT
+                b.book_id, b.isbn, b.title, b.authors, b.publisher,
+                b.publication_year, b.edition, b.language,
+                b.description, b.cover_image_url
+             FROM Books b
+             WHERE b.book_id = ?
+               AND b.is_archived = FALSE`,
+            [bookId]
+        );
 
         if (books.length === 0) {
             return res.status(404).json({

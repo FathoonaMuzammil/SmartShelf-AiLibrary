@@ -107,3 +107,13 @@ export const markAllNotificationsRead = () =>
 // Renew a borrowed book (once, +7 days)
 export const renewBorrowing = (borrowingId) =>
   request(`/student/borrowings/${borrowingId}/renew`, { method: "PATCH" });
+// Favourites
+export const getFavourites = () => request("/student/favourites");
+
+export const getFavouriteIds = () => request("/student/favourites/ids");
+
+export const addFavourite = (bookId) =>
+  request(`/student/favourites/${bookId}`, { method: "POST" });
+
+export const removeFavourite = (bookId) =>
+  request(`/student/favourites/${bookId}`, { method: "DELETE" });

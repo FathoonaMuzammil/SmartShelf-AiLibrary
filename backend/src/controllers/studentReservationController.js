@@ -352,6 +352,10 @@ const getMyReservations = async (req, res, next) => {
                 r.pickup_deadline,
                 c.shelf_location,
                 c.accession_number,
+                br.borrowed_at,
+                br.due_date,
+                br.returned_at,
+                br.status AS borrowing_status,
                 (SELECT COUNT(*)
                  FROM Reservations r2
                  WHERE r2.book_id = r.book_id
@@ -363,6 +367,9 @@ const getMyReservations = async (req, res, next) => {
              FROM Reservations r
              JOIN Books b ON b.book_id = r.book_id
              LEFT JOIN BookCopies c ON c.copy_id = r.copy_id
+             LEFT JOIN Borrowings br
+                    ON br.reservation_id = r.reservation_id
+                   AND r.status = 'completed'
              WHERE r.student_id = ?
              ORDER BY r.reserved_at DESC, r.reservation_id DESC`,
             [req.user.userId]
@@ -385,7 +392,6 @@ const getMyReservations = async (req, res, next) => {
         next(error);
     }
 };
-
 
 // ==========================================
 // CANCEL MY RESERVATION
