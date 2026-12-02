@@ -6,16 +6,30 @@ const db = require('../config/db');
 
 const getFilters = async (req, res, next) => {
     try {
+        // Get subjects that have at least one active book
         const [subjects] = await db.execute(
-            `SELECT subject_id, subject_name
-             FROM Subjects
-             ORDER BY subject_name`
+            `SELECT DISTINCT
+                s.subject_id,
+                s.subject_name
+             FROM Subjects s
+             JOIN Topics t ON t.subject_id = s.subject_id
+             JOIN BookTopics bt ON bt.topic_id = t.topic_id
+             JOIN Books b ON b.book_id = bt.book_id
+             WHERE b.is_archived = FALSE
+             ORDER BY s.subject_name`
         );
 
+        // Get topics that have at least one active book
         const [topics] = await db.execute(
-            `SELECT topic_id, subject_id, topic_name
-             FROM Topics
-             ORDER BY topic_name`
+            `SELECT DISTINCT
+                t.topic_id,
+                t.subject_id,
+                t.topic_name
+             FROM Topics t
+             JOIN BookTopics bt ON bt.topic_id = t.topic_id
+             JOIN Books b ON b.book_id = bt.book_id
+             WHERE b.is_archived = FALSE
+             ORDER BY t.topic_name`
         );
 
         return res.status(200).json({
