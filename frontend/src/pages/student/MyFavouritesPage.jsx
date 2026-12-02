@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Heart } from "lucide-react";
+import { BookOpen, Heart } from "lucide-react";
 
 import DashboardLayout from "../../components/dashboard/DashboardLayout";
 import StatusBadge from "../../components/common/StatusBadge";
@@ -14,10 +14,32 @@ import "./MyFavouritesPage.css";
 const getCoverUrl = (book) => {
   if (book.cover_image_url) return book.cover_image_url;
   if (book.isbn) {
-    return `https://covers.openlibrary.org/b/isbn/${book.isbn}-L.jpg`;
+    return `https://covers.openlibrary.org/b/isbn/${book.isbn}-L.jpg?default=false`;
   }
   return "";
 };
+
+function BookCover({ book }) {
+  const [failed, setFailed] = useState(false);
+  const url = getCoverUrl(book);
+
+  return (
+    <div className="fav-cover">
+      {url && !failed ? (
+        <img
+          src={url}
+          alt={`${book.title} cover`}
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <div className="fav-cover-placeholder">
+          <BookOpen size={32} aria-hidden="true" />
+          <span>{book.title}</span>
+        </div>
+      )}
+    </div>
+  );
+}
 
 function MyFavouritesPage() {
   const [favourites, setFavourites] = useState([]);
@@ -92,16 +114,7 @@ function MyFavouritesPage() {
           <div className="fav-grid">
             {favourites.map((book) => (
               <article className="fav-card" key={book.favourite_id}>
-                <div className="fav-cover">
-                  <span>{book.title}</span>
-                  <img
-                    src={getCoverUrl(book)}
-                    alt={`${book.title} cover`}
-                    onError={(event) => {
-                      event.currentTarget.style.display = "none";
-                    }}
-                  />
-                </div>
+                <BookCover book={book} />
 
                 <h3>{book.title}</h3>
                 <p className="fav-authors">{book.authors}</p>
