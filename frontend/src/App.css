@@ -3976,3 +3976,537 @@ a {
     font-size: 12px;
   }
 }
+
+/* ================================
+   SMARTSHELF HOMEPAGE REDESIGN
+================================ */
+
+.homepage {
+  overflow: hidden;
+  background: #F8F6EF;
+  color: #26352A;
+  font-family: 'Inter', sans-serif;
+}
+
+.homepage h1,
+.homepage h2,
+.homepage h3 {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* HERO SECTION */
+
+.home-hero {
+  min-height: 570px;
+  padding: 85px 8%;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 55px;
+  background: linear-gradient(120deg, #F8F6EF 55%, #E8EEE5);
+}
+
+.home-hero h1 {
+  max-width: 650px;
+  margin-bottom: 22px;
+  color: #263D2C;
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.home-hero p {
+  max-width: 540px;
+  color: #68756A;
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+
+.home-hero-visual {
+  min-height: 390px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-main-card {
+  width: 245px;
+  height: 310px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #829B83, #526B55);
+  box-shadow: 0 25px 55px rgba(42, 65, 46, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  transform: rotate(-5deg);
+}
+
+.hero-main-card h3 {
+  font-size: 1.7rem;
+  margin: 15px 0 5px;
+}
+
+.hero-main-card p {
+  color: #E8EEE5;
+  font-size: 0.85rem;
+}
+
+.hero-floating-card {
+  position: absolute;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.09);
+  color: #526B55;
+  font-weight: 600;
+}
+
+.hero-card-back {
+  top: 45px;
+  right: 5px;
+  transform: rotate(7deg);
+}
+
+.hero-card-front {
+  bottom: 45px;
+  left: 0;
+  transform: rotate(-6deg);
+}
+
+/* HERO BUTTONS */
+
+.homepage .hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.homepage .hero-buttons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 25px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.25s ease;
+}
+
+.homepage .hero-buttons a:first-child {
+  background: #526B55;
+  color: white;
+}
+
+.homepage .hero-buttons a:first-child:hover {
+  background: #3F5743;
+  transform: translateY(-2px);
+}
+
+.homepage .hero-buttons a:last-child {
+  border: 1px solid #829B83;
+  color: #526B55;
+}
+
+.homepage .hero-buttons a:last-child:hover {
+  background: #E8EEE5;
+}
+
+/* HIGHLIGHTS */
+
+.home-highlights {
+  padding: 35px 8%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  background: white;
+  border-top: 1px solid #E8EEE5;
+  border-bottom: 1px solid #E8EEE5;
+}
+
+.highlight-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 12px;
+}
+
+.highlight-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: #E8EEE5;
+  color: #526B55;
+  font-size: 1.3rem;
+}
+
+.highlight-item h3 {
+  margin: 0 0 4px;
+  color: #344A37;
+  font-size: 0.98rem;
+}
+
+.highlight-item p {
+  margin: 0;
+  color: #7A857B;
+  font-size: 0.82rem;
+}
+
+/* BOOK DISCOVERY SECTION */
+
+.home-explore {
+  padding: 85px 8%;
+  background: #F8F6EF;
+}
+
+.home-explore .section-heading {
+  margin-bottom: 35px;
+}
+
+.home-explore h2,
+.home-about h2 {
+  color: #344A37;
+  font-size: 2.1rem;
+}
+
+.home-view-all {
+  display: inline-block;
+  margin-top: 35px;
+  color: #526B55;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.home-view-all:hover {
+  color: #263D2C;
+}
+
+/* ABOUT SECTION */
+
+.home-about {
+  padding: 80px 8%;
+  background: #E8EEE5;
+  text-align: center;
+}
+
+.home-about p {
+  max-width: 720px;
+  margin: 18px auto 28px;
+  color: #68756A;
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+/* FOOTER */
+
+.home-footer {
+  padding: 55px 8% 20px;
+  background: #263D2C;
+  color: white;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 35px;
+  padding-bottom: 35px;
+}
+
+.footer-brand h3 {
+  margin-bottom: 10px;
+  color: white;
+  font-size: 1.5rem;
+}
+
+.footer-brand p {
+  max-width: 300px;
+  color: #D1DCCF;
+  line-height: 1.7;
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.footer-links a {
+  color: #E8EEE5;
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: 0.2s;
+}
+
+.footer-links a:hover {
+  color: #B9D0B8;
+}
+
+.footer-bottom {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: #C4D0C3;
+  text-align: center;
+  font-size: 0.82rem;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .home-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 65px 6%;
+  }
+
+  .home-hero p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .homepage .hero-buttons {
+    justify-content: center;
+  }
+
+  .home-hero-visual {
+    min-height: 350px;
+  }
+
+  .home-highlights {
+    padding: 30px 5%;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-hero {
+    padding: 55px 6%;
+  }
+
+  .home-hero-visual {
+    min-height: 300px;
+  }
+
+  .hero-main-card {
+    width: 190px;
+    height: 245px;
+  }
+
+  .hero-card-back {
+    right: -5px;
+  }
+
+  .hero-card-front {
+    left: -5px;
+  }
+
+  .home-highlights {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .highlight-item {
+    justify-content: flex-start;
+  }
+
+  .home-explore,
+  .home-about {
+    padding: 55px 6%;
+  }
+
+  .home-explore h2,
+  .home-about h2 {
+    font-size: 1.7rem;
+  }
+
+  .footer-content {
+    flex-direction: column;
+  }
+
+  .footer-links {
+    gap: 18px;
+  }
+}
+
+/* SmartShelf Logo Styling */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  display: block;
+  border-radius: 0;
+  background: transparent;
+}
+
+.home-footer .brand-logo {
+  width: 55px;
+  height: 55px;
+}
+
+/* Full SmartShelf Logo in Hero Section */
+
+.homepage .hero-brand {
+  display: flex;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.homepage .hero-full-logo {
+  display: block;
+  width: 280px;
+  max-width: 75%;
+  max-height: 100px;
+  object-fit: contain;
+  object-position: left center;
+  border-radius: 0;
+}
+
+/* =========================================
+   SMARTSHELF FULL-WIDTH BRAND SECTION
+========================================= */
+
+.shelf-brand-section {
+  position: relative;
+  width: 100%;
+  min-height: 390px;
+  padding: 65px 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(
+    120deg,
+    #e8eee5 0%,
+    #f8f6ef 50%,
+    #dce8dc 100%
+  );
+  text-align: center;
+}
+
+.shelf-brand-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 850px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.brand-section-label {
+  color: #526b55;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.shelf-full-logo {
+  display: block;
+  width: 550px;
+  max-width: 95%;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 0;
+  mix-blend-mode: multiply;
+}lend-mode: multiply;
+
+.shelf-brand-content > p {
+  max-width: 570px;
+  margin: 22px auto;
+  color: #526b55;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.brand-section-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 12px;
+  color: #526b55;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.brand-dot {
+  color: #829b83;
+  font-size: 15px;
+}
+
+.shelf-brand-decoration {
+  position: absolute;
+  border: 1px solid rgba(82, 107, 85, 0.13);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.decoration-one {
+  width: 330px;
+  height: 330px;
+  top: -170px;
+  left: -90px;
+}
+
+.decoration-two {
+  width: 450px;
+  height: 450px;
+  right: -180px;
+  bottom: -280px;
+}
+
+
+  /* Responsive Design */
+
+@media (max-width: 600px) {
+  .homepage .shelf-brand-section {
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .homepage .shelf-full-logo {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+.home-explore .book-cover {
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+  background: #E8EEE5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.home-explore .book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
