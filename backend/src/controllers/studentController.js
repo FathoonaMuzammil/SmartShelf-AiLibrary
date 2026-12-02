@@ -1,3 +1,4 @@
+
 const db = require('../config/db');
 
 // ==========================================
@@ -6,11 +7,9 @@ const db = require('../config/db');
 
 const getFilters = async (req, res, next) => {
     try {
-        // Get subjects that have at least one active book
+        // Only subjects that have at least one active book
         const [subjects] = await db.execute(
-            `SELECT DISTINCT
-                s.subject_id,
-                s.subject_name
+            `SELECT DISTINCT s.subject_id, s.subject_name
              FROM Subjects s
              JOIN Topics t ON t.subject_id = s.subject_id
              JOIN BookTopics bt ON bt.topic_id = t.topic_id
@@ -19,12 +18,9 @@ const getFilters = async (req, res, next) => {
              ORDER BY s.subject_name`
         );
 
-        // Get topics that have at least one active book
+        // Only topics that have at least one active book
         const [topics] = await db.execute(
-            `SELECT DISTINCT
-                t.topic_id,
-                t.subject_id,
-                t.topic_name
+            `SELECT DISTINCT t.topic_id, t.subject_id, t.topic_name
              FROM Topics t
              JOIN BookTopics bt ON bt.topic_id = t.topic_id
              JOIN Books b ON b.book_id = bt.book_id
@@ -183,15 +179,15 @@ const getBookById = async (req, res, next) => {
         }
 
         const [books] = await db.execute(
-    `SELECT
-        b.book_id, b.isbn, b.title, b.authors, b.publisher,
-        b.publication_year, b.edition, b.language,
-        b.description, b.cover_image_url
-     FROM Books b
-     WHERE b.book_id = ?
-       AND b.is_archived = FALSE`,
-    [bookId]
-);
+            `SELECT
+                b.book_id, b.isbn, b.title, b.authors, b.publisher,
+                b.publication_year, b.edition, b.language,
+                b.description, b.cover_image_url
+             FROM Books b
+             WHERE b.book_id = ?
+               AND b.is_archived = FALSE`,
+            [bookId]
+        );
 
         if (books.length === 0) {
             return res.status(404).json({
