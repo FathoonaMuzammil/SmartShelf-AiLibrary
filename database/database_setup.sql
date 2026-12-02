@@ -525,3 +525,31 @@ CREATE TABLE Announcements (
     INDEX idx_announcements_active (is_active, published_at)
 
 ) ENGINE=InnoDB;
+
+
+
+-- 16. FAVOURITES
+CREATE TABLE Favourites (
+    favourite_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+
+    user_id INT UNSIGNED NOT NULL,
+    book_id INT UNSIGNED NOT NULL,
+
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT uq_favourites_user_book
+        UNIQUE (user_id, book_id),
+
+    CONSTRAINT fk_favourites_user
+        FOREIGN KEY (user_id)
+        REFERENCES Users(user_id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+
+    CONSTRAINT fk_favourites_book
+        FOREIGN KEY (book_id)
+        REFERENCES Books(book_id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+
+) ENGINE=InnoDB;

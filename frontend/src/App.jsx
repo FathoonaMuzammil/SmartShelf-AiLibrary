@@ -1,6 +1,5 @@
+
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-
-
 
 // Public Pages
 import HomePage from "./pages/HomePage.jsx";
@@ -18,6 +17,7 @@ import DiscoverBooksPage from "./pages/student/DiscoverBooksPage.jsx";
 import StudentBookDetailsPage from "./pages/student/StudentBookDetailsPage.jsx";
 import MyReservationsPage from "./pages/student/MyReservationsPage.jsx";
 import MyBorrowingsPage from "./pages/student/MyBorrowingsPage.jsx";
+import MyFavouritesPage from "./pages/student/MyFavouritesPage.jsx";
 import ReadingHistoryPage from "./pages/student/ReadingHistoryPage.jsx";
 import AIAssistantPage from "./pages/student/AIAssistantPage.jsx";
 
@@ -66,7 +66,13 @@ function App() {
         </Route>
 
         {/* Shared Help & Support Route */}
-        <Route element={<ProtectedRoute allowedRoles={["student", "lecturer", "librarian", "admin"]} />}>
+        <Route
+          element={
+            <ProtectedRoute
+              allowedRoles={["student", "lecturer", "librarian", "admin"]}
+            />
+          }
+        >
           <Route path="/help" element={<HelpSupportPage />} />
         </Route>
 
@@ -80,6 +86,7 @@ function App() {
           />
           <Route path="/student/reservations" element={<MyReservationsPage />} />
           <Route path="/student/borrowings" element={<MyBorrowingsPage />} />
+          <Route path="/student/favourites" element={<MyFavouritesPage />} />
           <Route path="/student/history" element={<ReadingHistoryPage />} />
           <Route path="/student/ai-assistant" element={<AIAssistantPage />} />
         </Route>
@@ -110,49 +117,28 @@ function App() {
 
         {/* Protected Librarian Routes */}
         <Route
-          element={
-            <ProtectedRoute allowedRoles={["librarian", "admin"]} />
-          }
+          element={<ProtectedRoute allowedRoles={["librarian", "admin"]} />}
         >
           <Route
             path="/librarian/dashboard"
             element={<LibrarianDashboardPage />}
           />
-
-          <Route
-            path="/librarian/users"
-            element={<LibrarianUsersPage />}
-          />
-
-          <Route
-            path="/librarian/books"
-            element={<LibrarianBooksPage />}
-          />
-
-          <Route
-            path="/librarian/copies"
-            element={<LibrarianCopiesPage />}
-          />
-
+          <Route path="/librarian/users" element={<LibrarianUsersPage />} />
+          <Route path="/librarian/books" element={<LibrarianBooksPage />} />
+          <Route path="/librarian/copies" element={<LibrarianCopiesPage />} />
           <Route
             path="/librarian/reservations"
             element={<LibrarianReservationsPage />}
           />
-
           <Route
             path="/librarian/borrowings"
             element={<LibrarianBorrowingsPage />}
           />
-
           <Route
             path="/librarian/overdue"
             element={<LibrarianOverduePage />}
           />
-
-          <Route
-            path="/librarian/reports"
-            element={<LibrarianReportsPage />}
-          />
+          <Route path="/librarian/reports" element={<LibrarianReportsPage />} />
         </Route>
 
         {/* Temporary Component Preview */}
@@ -169,5 +155,3 @@ function App() {
 }
 
 export default App;
-
-
