@@ -141,3 +141,127 @@
   font-size: 13px;
   margin: 10px 0 0;
 }
+
+/* ===== Reservation progress ===== */
+.rv-card {
+  display: flex;
+  gap: 20px;
+  background: #ffffff;
+  border: 1px solid #e3e8e1;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.rv-cover {
+  position: relative;
+  flex: 0 0 110px;
+  height: 160px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #829b83;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px;
+}
+
+.rv-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rv-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.rv-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.rv-top h3 {
+  margin: 0 0 4px;
+  color: #526b55;
+}
+
+.rv-track {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+  gap: 8px;
+}
+
+.rv-step {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8a968b;
+  font-size: 0.9rem;
+}
+
+.rv-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #e8eee5;
+  color: #526b55;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.rv-step.done {
+  color: #526b55;
+}
+
+.rv-step.done .rv-dot {
+  background: #829b83;
+  color: #ffffff;
+}
+
+.rv-step.current .rv-step-label {
+  font-weight: 700;
+}
+
+.rv-details p {
+  margin: 4px 0;
+}
+
+.rv-pickup {
+  margin-top: 8px;
+  padding: 12px;
+  background: #f8f6ef;
+  border-radius: 10px;
+}
+
+.rv-closed {
+  margin: 12px 0;
+  color: #6b7a6c;
+}
+
+@media (max-width: 640px) {
+  .rv-card {
+    flex-direction: column;
+  }
+  .rv-cover {
+    flex-basis: auto;
+    width: 110px;
+  }
+  .rv-track {
+    flex-direction: column;
+  }
+}
